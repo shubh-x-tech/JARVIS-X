@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "JARVIS X Chrome Controller",
+  "version": "1.0.0",
+  "description": "Connects JARVIS X to the active YouTube tab in your normal Chrome.",
+  "permissions": ["tabs"],
+  "host_permissions": ["http://127.0.0.1:8765/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
