@@ -1,6 +1,7 @@
-﻿PySide6==6.12.1
+PySide6==6.12.1
 psutil==7.2.2
 SpeechRecognition==3.14.5
 pyttsx3==2.99
 sounddevice==0.5.5
 vosk==0.3.45
+kokoro-onnx==0.6.1
