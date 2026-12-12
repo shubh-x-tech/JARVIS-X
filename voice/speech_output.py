@@ -10,11 +10,11 @@ from PySide6.QtCore import QThread, Signal
 
 MODEL_URL = (
     "https://github.com/thewh1teagle/kokoro-onnx/releases/"
-    "download/model-files-v1.1/kokoro-v1.0.onnx"
+    "download/model-files-v1.0/kokoro-v1.0.onnx"
 )
 VOICES_URL = (
     "https://github.com/thewh1teagle/kokoro-onnx/releases/"
-    "download/model-files-v1.1/voices-v1.0.bin"
+    "download/model-files-v1.0/voices-v1.0.bin"
 )
 
 _ENGINE = None
