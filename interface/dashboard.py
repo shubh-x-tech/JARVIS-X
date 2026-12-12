@@ -739,6 +739,9 @@ class Dashboard(QMainWindow):
         if self.wake_worker is not None:
             self.wake_worker.stop()
             self.wake_worker.wait(3000)
+        if self.tts_worker is not None and self.tts_worker.isRunning():
+            self.tts_worker.stop()
+            self.tts_worker.wait(2000)
         super().closeEvent(event)
 
     def speak_text(self, text):
@@ -750,6 +753,9 @@ class Dashboard(QMainWindow):
                 return
 
         self.tts_worker = SpeechOutputWorker(str(text))
+        self.tts_worker.status.connect(
+            lambda message: self.log(f"VOICE: {message}")
+        )
         self.tts_worker.failed.connect(
             lambda error: self.log(f"VOICE OUTPUT ERROR: {error}")
         )
